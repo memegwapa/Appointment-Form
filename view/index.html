@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- ── META ───────────────────────────────────────── -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Book appointments easily with our CRM scheduling system." />
+  <title>Appointment Booking | CRM Scheduler</title>
+
+  <!-- ── STYLESHEET ─────────────────────────────────── -->
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+
+<body>
+
+  <div class="page">
+    <header class="site-header">
+
+      <div class="logo">
+        <div class="logo-mark" aria-hidden="true">📅</div>
+        <div class="logo-text">
+          SchedulePro
+          <span class="logo-sub">CRM Appointment System</span>
+        </div>
+      </div>
+
+      <!-- Badge showing total booked appointments -->
+      <div class="appt-count-badge" aria-live="polite">
+        <strong id="apptCount">0</strong>&nbsp;Appointments Booked
+      </div>
+
+    </header>
+
+    <main class="main-grid" role="main">
+      <section class="card" aria-label="Book an appointment">
+
+        <!-- Green accent stripe at top of card -->
+        <div class="card-accent-bar"></div>
+
+        <div class="card-body">
+
+          <!-- Card heading -->
+          <h1 class="card-title">Book an Appointment</h1>
+          <p class="card-subtitle">
+            Fill in your details and select your preferred time slot.<br />
+            Our team will confirm within 24 hours.
+          </p>
+
+          <div
+            id="successToast"
+            class="toast"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            <span class="toast-icon" aria-hidden="true">✓</span>
+            <div>
+              <strong></strong>
+              <span></span>
+            </div>
+          </div>
+          <form id="bookingForm" novalidate aria-label="Appointment booking form">
+
+            <!-- ── FIELD: Full Name ─────────────────── -->
+            <div class="field">
+              <label for="guestName">
+                Full Name <span class="req" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="guestName"
+                name="guestName"
+                class="input"
+                placeholder="e.g. Maria Santos"
+                autocomplete="name"
+                required
+                aria-required="true"
+                aria-describedby="nameErr"
+              />
+              <span id="nameErr" class="field-error" role="alert"></span>
+            </div>
+
+            <!-- ── FIELD: Email Address ─────────────── -->
+            <div class="field">
+              <label for="guestEmail">
+                Email Address <span class="req" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="email"
+                id="guestEmail"
+                name="guestEmail"
+                class="input"
+                placeholder="e.g. maria@example.com"
+                autocomplete="email"
+                required
+                aria-required="true"
+                aria-describedby="emailErr"
+              />
+              <span id="emailErr" class="field-error" role="alert"></span>
+            </div>
+
+            <!-- ── FIELD: Appointment Date ──────────── -->
+            <div class="field">
+              <label for="apptDate">
+                Appointment Date <span class="req" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="date"
+                id="apptDate"
+                name="apptDate"
+                class="input"
+                required
+                aria-required="true"
+                aria-describedby="dateErr"
+              />
+              <span id="dateErr" class="field-error" role="alert"></span>
+            </div>
+
+            <!-- ── FIELD: Service Type ──────────────── -->
+            <div class="field">
+              <label for="apptService">
+                Service Type <span class="req" aria-hidden="true">*</span>
+              </label>
+              <select
+                id="apptService"
+                name="apptService"
+                class="input"
+                required
+                aria-required="true"
+                aria-describedby="serviceErr"
+              >
+                <option value="" disabled selected>Select a service…</option>
+                <option value="Consultation">Initial Consultation — 30 min</option>
+                <option value="Follow-up">Follow-up Session — 20 min</option>
+                <option value="Product Demo">Product Demo — 45 min</option>
+                <option value="Support">Technical Support — 30 min</option>
+                <option value="Strategy Call">Strategy Call — 60 min</option>
+              </select>
+              <span id="serviceErr" class="field-error" role="alert"></span>
+            </div>
+
+            <div>
+              <span class="time-chip-label">
+                Preferred Time <span class="req" aria-hidden="true">*</span>
+              </span>
+              <div
+                id="timeChips"
+                class="time-chips"
+                role="group"
+                aria-label="Select a time slot"
+              >
+                <!-- Chips injected here by bookingController.js -->
+              </div>
+              <p id="timeError" class="time-error" role="alert">
+                Please select a time slot.
+              </p>
+            </div>
+
+            <!-- ── SUBMIT BUTTON ─────────────────────── -->
+            <button
+              type="submit"
+              id="submitBtn"
+              class="btn-book"
+              aria-label="Submit appointment booking"
+            >
+              Book Appointment &rarr;
+            </button>
+
+          </form><!-- /bookingForm -->
+
+        </div><!-- /card-body -->
+      </section><!-- /form card -->
+
+      <section class="card" aria-label="Booked appointments">
+
+        <div class="card-accent-bar"></div>
+
+        <div class="card-body">
+
+          <h2 class="card-title">Appointments</h2>
+          <p class="card-subtitle">
+            Submitted bookings appear here instantly.<br />
+            In a real CRM, this would sync with your calendar.
+          </p>
+
+          <ul
+            id="bookingList"
+            aria-label="List of booked appointments"
+            aria-live="polite"
+          >
+            <!-- Booking items injected by bookingController.js -->
+          </ul>
+
+        </div><!-- /card-body -->
+      </section><!-- /list card -->
+
+    </main><!-- /main-grid -->
+    <footer class="site-footer">
+      <p>
+        SchedulePro CRM Demo &mdash; Built with vanilla HTML, CSS &amp; JavaScript
+        following MVC principles. Data is stored in-memory (session only).
+      </p>
+    </footer>
+
+  </div><!-- /page -->
+  <script src="../model/appointment.js"></script>
+  <script src="../controller/bookingController.js"></script>
+
+</body>
+</html>
